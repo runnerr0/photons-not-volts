@@ -1,0 +1,13 @@
+{
+  "name": "photons-not-volts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Color-managed, gamma-correct image pipeline (linear-light resize, 10-bit AVIF).",
+  "type": "module",
+  "scripts": {
+    "spike": "bash scripts/spike.sh && bun scripts/dE.ts"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
+  }
+}
