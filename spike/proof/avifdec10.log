@@ -1,0 +1,59 @@
+Decoding with codec 'dav1d' (16 worker threads), please wait...
+Image decoded: spike/proof/grad10.avif
+ * Resolution     : 512x96
+ * Bit Depth      : 10
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent
+ * 1 timescales per second, 1.00 seconds (1 timescales), 1 frame
+ * Frame:
+   * Decoded frame [0] [pts 0.00 (0 timescales)] [duration 1.00 (1 timescales)] [512x96]
+Decoding with codec 'dav1d' (16 worker threads), please wait...
+Image decoded: spike/proof/shadow8.avif
+ * Resolution     : 512x96
+ * Bit Depth      : 8
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent
+ * 1 timescales per second, 1.00 seconds (1 timescales), 1 frame
+ * Frame:
+   * Decoded frame [0] [pts 0.00 (0 timescales)] [duration 1.00 (1 timescales)] [512x96]
+Wrote PNG: spike/proof/shadow8_dec.png
+Decoding with codec 'dav1d' (16 worker threads), please wait...
+Image decoded: spike/proof/shadow10.avif
+ * Resolution     : 512x96
+ * Bit Depth      : 10
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent
+ * 1 timescales per second, 1.00 seconds (1 timescales), 1 frame
+ * Frame:
+   * Decoded frame [0] [pts 0.00 (0 timescales)] [duration 1.00 (1 timescales)] [512x96]
+Wrote PNG: spike/proof/shadow10_dec.png

@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>photons-not-volts — Phase-0 proof sheet</title>
+<style>
+  body { background:#111; color:#ddd; font:15px/1.5 -apple-system,system-ui,sans-serif; max-width:860px; margin:2rem auto; padding:0 1rem; }
+  h1 { color:#ffd24a; } h2 { color:#7ee0ff; margin-top:2rem; border-bottom:1px solid #333; padding-bottom:.3rem; }
+  img { max-width:100%; border:1px solid #333; border-radius:6px; }
+  table { border-collapse:collapse; margin:.6rem 0; } td,th { border:1px solid #333; padding:.35rem .7rem; text-align:left; }
+  .pass { color:#7CFF9B; font-weight:600; } .fail { color:#ff7a7a; font-weight:600; }
+  code { background:#1e1e1e; padding:.1rem .3rem; border-radius:3px; }
+  .note { color:#999; font-size:.9em; }
+</style>
+<h1>Phase-0 proof sheet — photons-not-volts</h1>
+<p class="note">Issue #2. Synthetic patterns, real toolchain (ImageMagick Q16-HDRI, libavif aom 3.13.3, bun+culori).
+Review on a calibrated display, 100% zoom, in Chrome <em>and</em> Safari.</p>
+
+<h2>1 · Linear-light resize vs gamma-space (the thesis)</h2>
+<p>50% black/white pattern averaged to a solid. Gamma-space averaging lands <b>60 levels too dark</b>.</p>
+<img src="compare_resize.png" alt="naive gamma 128 vs linear-light 188 vs reference 188">
+<table>
+<tr><th>Path</th><th>8-bit result</th></tr>
+<tr><td>Naive (gamma-encoded space)</td><td>128 &nbsp;<span class="fail">too dark</span></td></tr>
+<tr><td>Linear light (correct)</td><td>188</td></tr>
+</table>
+
+<h2>2 · 10-bit AVIF container facts</h2>
+<p><code>avifenc --depth 10 --yuv 444 --cicp 1/13/6 --range full</code> → <code>avifdec --info</code>:</p>
+<table>
+<tr><th>Depth</th><th>Format</th><th>Range</th><th>CICP</th></tr>
+<tr><td>10 <span class="pass">✓</span></td><td>YUV444 <span class="pass">✓</span></td><td>Full <span class="pass">✓</span></td><td>1/13/6 <span class="pass">✓</span></td></tr>
+</table>
+
+<h2>3 · Shadow gradation: 10-bit vs 8-bit</h2>
+<p>0 → ~8/255 dark ramp, distinct levels surviving after encode/decode:</p>
+<table><tr><th>8-bit AVIF</th><th>10-bit AVIF</th></tr><tr><td>9 levels</td><td><b>33 levels</b> (~3.7×)</td></tr></table>
+
+<h2>4 · ΔE2000 gate catches the defect</h2>
+<table>
+<tr><th>Comparison</th><th>ΔE2000 (Lab D65)</th><th>vs tol 1.5</th></tr>
+<tr><td>naive vs correct</td><td>18.66</td><td class="pass">FAIL — caught ✓</td></tr>
+<tr><td>linear vs correct</td><td>0</td><td>PASS</td></tr>
+</table>
+
+<h2>Still needs Mike</h2>
+<p>His masters + defensive patterns (#3), the gamut policy (#4), real Adobe-RGB ICC behavior,
+encoder quality settings + calibrated tolerances. See <code>../REPORT.md</code>.</p>
