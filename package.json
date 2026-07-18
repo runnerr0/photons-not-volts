@@ -5,9 +5,17 @@
   "description": "Color-managed, gamma-correct image pipeline (linear-light resize, 10-bit AVIF).",
   "type": "module",
   "scripts": {
-    "spike": "bash scripts/spike.sh && bun scripts/dE.ts"
+    "spike": "bash scripts/spike.sh && bun scripts/dE.ts",
+    "export": "bun src/cli.ts",
+    "demo": "bun src/cli.ts --demo"
+  },
+  "bin": {
+    "photons-export": "src/cli.ts"
   },
   "dependencies": {
     "culori": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14"
   }
 }

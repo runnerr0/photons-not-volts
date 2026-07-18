@@ -1,0 +1,7 @@
+.git
+node_modules
+out
+demo-out
+spike/proof
+**/*.dec.png
+.DS_Store
