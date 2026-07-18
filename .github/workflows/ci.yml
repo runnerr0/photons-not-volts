@@ -1,0 +1,36 @@
+# CI gate — the trust mechanism (PRD §6.5). Builds the hand-off Docker image
+# (verifies the Dockerfile: apt packages, avifenc flags, ICC profiles) and runs
+# the pipeline invariant tests inside it — including the Adobe RGB → sRGB ICC
+# path, which only exercises where a source profile exists.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build hand-off image
+        run: docker build -t photons-export .
+
+      - name: Pipeline invariants (real tools, in-image)
+        run: docker run --rm -v "$PWD:/app" -w /app --entrypoint bun photons-export test
+
+      - name: Smoke test — demo run emits a proof sheet, gate passes
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/out:/out" photons-export --demo --out /out
+          test -f out/proof/index.html || { echo "no proof sheet"; exit 1; }
+
+      - name: Upload proof sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-sheet
+          path: out/
+          if-no-files-found: ignore
