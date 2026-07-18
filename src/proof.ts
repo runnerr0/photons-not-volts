@@ -156,5 +156,8 @@ export function renderProof(data: ProofData): string {
     <li>Your own <b>defensive test patterns</b> would replace our synthetic ones and set the real tolerance (issue #3).</li>
   </ol>
   <p class="dim">No rush — whenever you're back. Reply to the thread with anything your eye flags.</p>
+  <p class="dim" style="margin-top:24px;border-top:1px solid #26262e;padding-top:12px;font-size:12px;">
+    The tool is MIT-licensed (anyone may use it). These images are <b>not</b> — they remain
+    © their copyright holders and are not licensed for republication by this tool.</p>
 </div></body></html>`;
 }
