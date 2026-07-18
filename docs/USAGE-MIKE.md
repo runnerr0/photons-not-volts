@@ -8,9 +8,12 @@ disagrees. No rush; whenever you're back.
 ## The 30-second version
 
 ```bash
+git clone <repo> && cd photons-not-volts
+docker build -t photons-export .          # one-time, ~1 min (no registry to pull from yet)
+
 # see it work on built-in test patterns first (no inputs needed):
-docker run --rm -v "$PWD/out:/out" ghcr.io/…/photons-export --demo --out /out
-open out/proof/index.html          # ← the whole point: look at this in your browser
+docker run --rm -v "$PWD/out:/out" photons-export --demo --out /out
+open out/proof/index.html                 # ← the whole point: look at this in your browser
 
 # then run it on a folder of your own masters:
 docker run --rm -v "$PWD/masters:/in" -v "$PWD/out:/out" photons-export /in --out /out
