@@ -63,6 +63,16 @@ before every push. The reproducible env is the Docker image:
 | `docs/USAGE-MIKE.md` | Mike's one-pager |
 | `AGENTS.md` | rules of engagement (PR-only, issue-driven) |
 
+## License
+
+The **tool** — pipeline code, scripts, tests, and synthetic patterns — is [MIT](LICENSE):
+anyone can use, modify, and redistribute it.
+
+The **output** is not. Images processed by or supplied to this tool, and any variants it
+produces, remain © their respective copyright holders and are **not** licensed for
+republication by this tool. The pipeline embeds each rights holder's copyright/creator into
+every variant (XMP/IPTC, PRD §6.4) precisely to keep that clear.
+
 ## Status
 
 Working **spike + hand-off tool** (this repo runs today). The **spec** (`docs/PRD.md`) still
