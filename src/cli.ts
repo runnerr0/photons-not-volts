@@ -117,9 +117,12 @@ async function main() {
   // Resolve inputs. Demo (or no input dir) → synthetic patterns so it always runs.
   let masters: string[];
   let demo = opts.demo;
+  const purposeByName = new Map<string, string>();
   if (opts.demo || !opts.inputDir) {
     if (!opts.inputDir) log("no input dir given → demo mode (synthetic patterns)");
-    masters = generatePatterns(join(work, "patterns")).map((p) => p.path);
+    const patterns = generatePatterns(join(work, "patterns"));
+    for (const p of patterns) purposeByName.set(basename(p.path, extname(p.path)), p.blurb);
+    masters = patterns.map((p) => p.path);
     demo = true;
   } else {
     masters = listMasters(opts.inputDir);
@@ -180,6 +183,7 @@ async function main() {
       naiveLevel: meanGray255(abNaive),
       correctLevel: meanGray255(abCorrect),
       variants, facts, note,
+      purpose: purposeByName.get(name),
     });
   }
 
