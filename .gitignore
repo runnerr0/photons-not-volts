@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+# build output / variants
+dist/
+out/
+*.avif
+*.webp
+# masters / large binaries never in-repo
+masters/
+*.tif
+*.tiff
+*.psd
+# intermediates
+*.16bit.png
+# secrets / env
+.env
+.envrc
+.dev.vars
+.wrangler/
+# local agent config (personal, not shared — share via AGENTS.md instead)
+CLAUDE.md
+# os
+.DS_Store
