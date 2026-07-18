@@ -29,6 +29,13 @@ const SRGB_ICC = firstExisting([
   "/usr/share/color/icc/colord/sRGB.icc",
   "/usr/share/color/icc/ghostscript/srgb.icc",
   "/opt/homebrew/share/color/icc/sRGB.icc",
+  `${import.meta.dir}/../test/profiles/sRGB.icc`, // vendored fallback (works on macOS too)
+]);
+
+/** Vendored Adobe RGB source profile — lets validation tag wide-gamut masters anywhere. */
+export const ADOBE_RGB_ICC = firstExisting([
+  `${import.meta.dir}/../test/profiles/compatibleWithAdobeRGB1998.icc`,
+  "/usr/share/color/icc/compatibleWithAdobeRGB1998.icc",
 ]);
 
 export function srgbIccPath(): string | null {

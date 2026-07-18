@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   identify, correctResize, naiveResize, meanGray255,
-  encodeAvif, avifFacts, encodeFidelity, srgbIccPath,
+  encodeAvif, avifFacts, encodeFidelity, srgbIccPath, ADOBE_RGB_ICC,
 } from "../src/pipeline.ts";
 import { generatePatterns } from "../src/patterns.ts";
 import { runGate } from "../src/gate.ts";
@@ -81,18 +81,30 @@ test("no upscaling: a width larger than the master is refused by identify guard"
   expect(2560 > info.width).toBe(true);
 });
 
-// ICC transform only fires with an embedded source profile AND a dest sRGB profile.
-// Available in the Docker image / apt icc-profiles-free; skipped elsewhere.
-const ADOBE_RGB = [
-  "/usr/share/color/icc/compatibleWithAdobeRGB1998.icc",
-  "/usr/share/color/icc/AdobeRGB1998.icc",
-].find((p) => existsSync(p));
+test("gray wedge: linear-light downscale keeps neutral steps monotonic", () => {
+  const p = generatePatterns(join(dir, "wpat"));
+  const wedge = p.find((x) => x.kind === "wedge")!.path;
+  // Downscale to exactly 16×1 in linear light, read the row left→right (x=0..15).
+  const raw = Bun.spawnSync(
+    ["magick", wedge, "-colorspace", "RGB", "-filter", "Lanczos",
+     "-resize", "16x1!", "-colorspace", "sRGB", "-depth", "8", "txt:"],
+    { stdout: "pipe" },
+  );
+  const txt = new TextDecoder().decode(raw.stdout);
+  // one line per pixel in x-order; the (r,g,b) triple is always numeric (unlike the
+  // trailing colour name, which can be "grey20"). Read R of each neutral pixel.
+  const levels = [...txt.matchAll(/^\d+,0:\s*\((\d+),/gm)].map((m) => Number(m[1]));
+  expect(levels.length).toBe(16);
+  for (let i = 1; i < levels.length; i++) expect(levels[i]).toBeGreaterThanOrEqual(levels[i - 1]);
+  expect(levels[15] - levels[0]).toBeGreaterThan(200); // spans near-black → near-white
+});
 
-test.if(!!ADOBE_RGB && !!srgbIccPath())("ICC: tagged Adobe RGB master transforms without error", () => {
+// ICC transform fires with an embedded source profile AND a dest sRGB profile.
+// The Adobe RGB source is vendored (test/profiles), so this runs everywhere.
+test.if(!!ADOBE_RGB_ICC && !!srgbIccPath())("ICC: tagged Adobe RGB master transforms without error", () => {
   const master = join(dir, "adobergb.png");
-  // build a tagged 16-bit master
   Bun.spawnSync(["magick", "-size", "600x400", "plasma:fractal", "-depth", "16",
-    "-profile", ADOBE_RGB!, master]);
+    "-profile", ADOBE_RGB_ICC!, master]);
   const info = identify(master);
   expect(info.hasICC).toBe(true);
   const seam = join(dir, "iccseam.png");

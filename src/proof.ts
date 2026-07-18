@@ -23,6 +23,7 @@ export interface ProofImage {
   variants: ProofVariant[];
   facts: AvifFacts;
   note: string;
+  purpose?: string; // what this validation pattern tests (demo mode)
 }
 export interface ProofData {
   demo: boolean;
@@ -68,6 +69,7 @@ export function renderProof(data: ProofData): string {
       return `
     <section class="card">
       <h3>${esc(img.name)} <span class="dim">— ${img.master.width}×${img.master.height}${img.master.hasICC ? ", ICC-tagged" : ", untagged"}</span></h3>
+      ${img.purpose ? `<p class="purpose">validates: ${esc(img.purpose)}</p>` : ""}
       ${img.note ? `<p class="note">${esc(img.note)}</p>` : ""}
 
       <div class="ab">
@@ -109,6 +111,7 @@ export function renderProof(data: ProofData): string {
   .banner.bad  { background: #3a1414; border: 1px solid #a12b2b; }
   .good { color: #58d982; } .bad { color: #ff6b6b; }
   .card { background: #131317; border: 1px solid #26262e; border-radius: 12px; padding: 20px; margin: 22px 0; }
+  .purpose { color: #8fb8e0; font-size: 13px; margin: 0 0 6px; }
   .note { color: #cdbd7a; font-size: 13px; margin: 0 0 10px; }
   .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .ab img { width: 100%; border-radius: 8px; background: #000; image-rendering: auto; }
