@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Proof sheet generator — the artifact Mike actually reviews. A self-contained,
 // dark-themed HTML page he opens in his own browser on his calibrated display
 // (PRD §6.5: "his eyes prove the baseline"). It shows, per image, the gamma bug

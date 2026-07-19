@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // culori ships no bundled types; we use only a couple of functions. Minimal ambient
 // declaration keeps `tsc` honest without pulling a heavy @types dependency.
 declare module "culori" {

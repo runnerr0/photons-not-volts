@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Phase-0 gate mechanism proof (issue #2): ΔE2000 in TS/culori (Lab D65).
 // Shows the CI gate CATCHES the gamma-space darkening and PASSES the linear-light path.
 import { differenceCiede2000, converter } from "culori";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Validation image series. Each pattern is synthetic (reproducible, no external
 // assets) and targets ONE failure mode this pipeline exists to catch. Several
 // have a mathematically-known correct answer the gate asserts. Stands in for

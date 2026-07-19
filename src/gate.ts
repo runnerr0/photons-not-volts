@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // CI correctness gate (PRD §6.5), executed for real — not hardcoded.
 // Runs the gray50 dither pattern through BOTH the naive (gamma-space) and the
 // correct (linear-light) resize, reads the resulting flat level, and scores each

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Phase-0 spike (issue #2): prove the [SPIKE] claims on self-contained synthetic patterns.
 # Tools: ImageMagick Q16-HDRI (float/linear-light), libavif avifenc/avifdec. No Mike inputs needed.
 set -euo pipefail

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Small shell + fs helpers. The pipeline orchestrates proven CLI tools
 // (ImageMagick Q16-HDRI + libavif), so everything funnels through sh().
 import { mkdirSync, existsSync } from "node:fs";
