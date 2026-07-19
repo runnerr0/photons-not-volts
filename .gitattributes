@@ -1,0 +1,12 @@
+# Normalize text to LF; keep the pre-push hook and scripts LF regardless of platform.
+* text=auto eol=lf
+
+# Binary assets — never diff/merge as text, never EOL-normalize.
+*.icc  binary
+*.icm  binary
+*.png  binary
+*.avif binary
+*.webp binary
+*.tif  binary
+*.tiff binary
+*.psd  binary

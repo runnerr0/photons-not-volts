@@ -63,9 +63,16 @@ mangled web exports. This pipeline exists to never do that again — and to **pr
 
 ## 6. Requirements
 
-### 6.1 Intake **[LOCKED]**
-- Input: **cleared 16-bit masters** (TIFF/PNG), Adobe RGB, from a **private Cloudflare R2** bucket
-  (zero egress; CI pulls on cold builds). Masters are Mike's; do not parse PSD in CI.
+### 6.1 Intake **[NEEDS MIKE — ownership + handoff]**
+**Ownership model:** Mike owns and retains the source masters. This pipeline is the
+**export/ingest tool Mike runs himself** — the modern replacement for his legacy export
+script — **not** a service that takes custody of his masters. It must run in two contexts from
+the same code: **(a) Mike runs it locally** against his master library (PSD-derived 16-bit
+TIFF/PNG), and **(b) CI runs it** against cleared masters staged in a **private Cloudflare R2**
+bucket (zero egress; pulled on cold builds). The R2 staging path and who populates it is the
+open handoff (§7.6, §10).
+- Input: **cleared 16-bit masters** (TIFF/PNG), Adobe RGB. Masters are Mike's; do not parse PSD
+  in CI (masters arrive flattened).
 - **Default-deny:** process an image only if it is marked cleared upstream via a **hash-keyed**
   clearance signal (not filename — a rename can't smuggle an uncleared file through). See
   `IMPLEMENTATION.md` §2.2. No clearance → not built.
@@ -105,7 +112,9 @@ Order is load-bearing (see §7.2):
 - **Fallback: WebP** — honestly limited: lossy WebP is **8-bit *and* 4:2:0 by format**, so it
   cannot meet the AVIF bar and exists only as a floor for non-AVIF browsers. Error-diffusion dither
   at the 16→8-bit step is evaluated in the spike; kept or dropped by ADR on Mike's ramps.
-- Responsive width ladder — exact widths depend on the curated scope + master sizes **[NEEDS MIKE]**.
+- Responsive width ladder — **proposed default: 480 / 960 / 1600 / 2560** (grid uses the small
+  tiers, lightbox the 2560 "retina" tier). Final widths pending confirmation against true master
+  sizes **[NEEDS MIKE]**.
 
 ### 6.4 Output **[SPIKE]**
 - Emit the variant ladder + a **manifest** (per-image: variant URLs, intrinsic w/h, format,
@@ -247,7 +256,9 @@ Open questions that need his input to close:
    via the proof sheet (vs 8-bit + validated dither).
 4. **Encoder quality settings** — the named `avifenc` quality/speed values (these shape his
    images more visibly than the width ladder, and the gate tolerances are tied to them).
-5. **Masters access** — R2 bucket/prefix and the clearance-manifest handshake with RA #6.
+5. **Ingest handoff** — Mike keeps the masters and runs the pipeline himself (it replaces his
+   legacy export script); confirm the local-run ergonomics + the R2 staging path/prefix and
+   clearance-manifest handshake with RA #6 for CI runs.
 6. **Encoder path** — two-tool (A, favored) vs custom-libvips (B).
 
 ## 8. Non-functional requirements **[LOCKED]**
@@ -270,7 +281,8 @@ Open questions that need his input to close:
 - **Gamut policy** — clip vs compression vs **Display-P3 now** (§7.4), after the three spike renders.
 - Confirm **10-bit AVIF** is the target (vs 8-bit + validated dither).
 - **Encoder quality/speed settings** (tied to the gate tolerances).
-- **Width ladder / max dimension** (depends on curated scope + how large the true masters are).
+- **Width ladder / max dimension** — proposed **480 / 960 / 1600 / 2560**; confirm against true
+  master sizes.
 
 ## 11. Decisions to record as ADRs (once proven)
 - Resize in linear-light **float scRGB**, **ICC-transform-first** ordering (not gamma space, not `.gamma()`).

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Local correctness gate (PRD §6.5) — no cloud, no meter. Runs the pipeline
+# invariant tests before every push. Prefers the reproducible Docker image; falls
+# back to a native toolchain; skips loudly if neither is available (never blocks
+# a push on a machine that simply can't run the tools).
+#
+# Installed automatically by `bun install` (package.json "prepare" sets
+# core.hooksPath to .githooks). To run the gate by hand: `bun test`.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if command -v bun >/dev/null 2>&1 && command -v magick >/dev/null 2>&1 && command -v avifenc >/dev/null 2>&1; then
+  echo "pre-push gate: native toolchain → bun test"
+  bun test
+elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  echo "pre-push gate: Docker → bun test in image"
+  docker image inspect photons-export >/dev/null 2>&1 || docker build -t photons-export .
+  docker run --rm -v "$PWD:/app" -w /app --entrypoint bun photons-export test
+else
+  echo "pre-push gate: WARNING — no native toolchain and no Docker; gate SKIPPED." >&2
+  echo "  install ImageMagick+libavif+bun, or start Docker, to enforce the gate." >&2
+fi
