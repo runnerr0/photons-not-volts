@@ -1,0 +1,63 @@
+Successfully loaded: spike/proof/grad16.png
+AVIF to be written: (Lossy)
+ * Resolution     : 512x96
+ * Bit Depth      : 10
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent
+Encoding with initial settings: codec 'aom' speed [6], color quality [60 (Medium)], alpha quality [60 (Medium)], automatic tiling, 16 worker thread(s), please wait...
+Encoded successfully.
+ * Color total size: 87 bytes
+ * Alpha total size: 0 bytes
+Wrote AVIF: spike/proof/grad10.avif
+Successfully loaded: spike/proof/shadow16.png
+AVIF to be written: (Lossy)
+ * Resolution     : 512x96
+ * Bit Depth      : 8
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent
+Encoding with initial settings: codec 'aom' speed [6], color quality [95 (High)], alpha quality [95 (High)], automatic tiling, 16 worker thread(s), please wait...
+Encoded successfully.
+ * Color total size: 88 bytes
+ * Alpha total size: 0 bytes
+Wrote AVIF: spike/proof/shadow8.avif
+Successfully loaded: spike/proof/shadow16.png
+AVIF to be written: (Lossy)
+ * Resolution     : 512x96
+ * Bit Depth      : 10
+ * Format         : YUV444
+ * Alpha          : Absent
+ * Range          : Full
+ * Color Primaries: 1
+ * Transfer Char. : 13
+ * Matrix Coeffs. : 6
+ * ICC Profile    : Absent
+ * XMP Metadata   : Absent
+ * Exif Metadata  : Absent
+ * Transformations: None
+ * Progressive    : Unavailable
+ * Gain map       : Absent
+Encoding with initial settings: codec 'aom' speed [6], color quality [95 (High)], alpha quality [95 (High)], automatic tiling, 16 worker thread(s), please wait...
+Encoded successfully.
+ * Color total size: 73 bytes
+ * Alpha total size: 0 bytes
+Wrote AVIF: spike/proof/shadow10.avif
