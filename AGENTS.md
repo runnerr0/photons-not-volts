@@ -23,8 +23,14 @@ test patterns. If a change can't demonstrate it doesn't drift the curves, it doe
 
 ## Docs
 - `docs/PRD.md` — the spec + acceptance gate. Draft; **pending Mike's acceptance.**
+- `docs/USAGE-MIKE.md` — the hand-off one-pager (ships with the Docker package): run it, the open
+  questions, where to give feedback.
+- `CONTRIBUTING.md` — feedback channels + the PR workflow for taking changes.
 - `docs/adr/` — decision records (to be added as `[SPIKE]` items get proven and locked).
 
-## Deploy / cost posture
-Build-time only, in GitHub Actions. Free-tier, no recurring meters; masters pulled from private R2
-(zero egress). No Terraform (wrangler + bootstrap script + vault-scoped tokens, per RA §14.3).
+## The gate / cost posture
+Build-time only. The correctness gate runs **locally** — a `bun test` invariant suite enforced by a
+pre-push git hook (`.githooks/pre-push`), reproducible via the Docker image. No hosted CI, no
+recurring meters (per PRD §8; GitHub Actions minutes were the one meter, now removed). Masters stay
+with Mike — the pipeline is the export tool he runs; for CI-style runs, masters pull from private R2
+(zero egress). No Terraform (per RA §14.3).

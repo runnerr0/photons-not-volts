@@ -64,3 +64,32 @@ photons-export <input-dir> [--out ./out]
   --sample 3                   only the first N images (quick look)
   --demo                       run on built-in patterns, no inputs
 ```
+
+## Where this stands (the workstream)
+
+This is a **working first cut** — a spike proving the approach, not a finished product. It already
+runs the corrected pipeline end-to-end (linear-light resize, Adobe RGB → sRGB, 10-bit AVIF) and
+checks itself against test patterns every run. What's *not* settled yet is the set of decisions only
+you can make — those are below. Nothing in the pipeline spec (`docs/PRD.md`) gets **locked** until
+you've accepted it; the whole point of handing you this tool is so you decide with your eye, on your
+own images, on your own display.
+
+## What we need from you (the open questions)
+
+Whenever you have a moment — no rush:
+
+1. **Your defensive test patterns + a few real masters** — the one thing only you can supply. They
+   replace our synthetic patterns and set the *real* tolerances.
+2. **10-bit AVIF** — confirmed on your shadow-gradient references, or do you want 8-bit + dither?
+3. **Gamut policy** — sRGB clip (current default) vs gamut compression vs Display-P3 delivery, judged
+   on your most saturated shots.
+4. **Encoder quality** — the `avifenc` settings shape your images more than the sizes do. Too soft?
+   Too heavy? (the per-tile fidelity number is a hint; your eye decides).
+5. **Width ladder** — is 480 / 960 / 1600 / 2560 right for the portfolio + lightbox?
+
+## Where to give feedback
+
+- **Easiest:** reply to the **"RA website developers" email thread** — plain prose, whatever your eye
+  flags. "The shadows on image 3 look muddy" is perfect.
+- **Structured / code:** open a GitHub issue, or send a PR — see `CONTRIBUTING.md` for the workflow
+  (branch → PR → review → merge, and the gate runs before anything lands).
