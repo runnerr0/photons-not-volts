@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Local correctness gate (PRD §6.5) — no cloud, no meter. Runs the pipeline
 # invariant tests before every push. Prefers the reproducible Docker image; falls
 # back to a native toolchain; skips loudly if neither is available (never blocks

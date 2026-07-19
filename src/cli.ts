@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+// SPDX-License-Identifier: MIT
 // photons-export — the hand-off tool. Mike runs this against his own masters
 // (or with --demo, against synthetic patterns and nothing else), and it emits
 // a delivery ladder + a proof sheet he reviews in his browser. He keeps the

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Integration gate — the trust mechanism (PRD §6.5). Runs the REAL pipeline
 // (ImageMagick + libavif) on synthetic patterns and asserts the invariants that
 // must never regress: the gamma fix, 10-bit/full/CICP container facts, encode

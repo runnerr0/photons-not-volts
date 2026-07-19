@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // The image pipeline — the proven Phase-0 color path (spike/REPORT.md, PR #5),
 // generalized from synthetic patterns to arbitrary masters + a full width ladder.
 //
