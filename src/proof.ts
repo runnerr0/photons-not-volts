@@ -156,7 +156,9 @@ export function renderProof(data: ProofData): string {
     <li><b>Encoder quality q${s.quality}</b> — these settings shape your images more than the widths. The per-tile <b>fidelity score</b> (PSNR, or SSIMULACRA2 in the Docker build) quantifies codec damage vs bytes; your eye is still the judge. Too soft? Too heavy?</li>
     <li>Your own <b>defensive test patterns</b> would replace our synthetic ones and set the real tolerance (issue #3).</li>
   </ol>
-  <p class="dim">No rush — whenever you're back. Reply to the thread with anything your eye flags.</p>
+  <p class="dim">No rush — whenever you're back. <b>Feedback:</b> reply to the "RA website
+    developers" thread with anything your eye flags, or open a GitHub issue. Contributing changes?
+    see <code>CONTRIBUTING.md</code>.</p>
   <p class="dim" style="margin-top:24px;border-top:1px solid #26262e;padding-top:12px;font-size:12px;">
     The tool is MIT-licensed (anyone may use it). These images are <b>not</b> — they remain
     © their copyright holders and are not licensed for republication by this tool.</p>
