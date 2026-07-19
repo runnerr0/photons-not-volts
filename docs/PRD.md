@@ -80,7 +80,8 @@ open handoff (§7.6, §10).
 
 ### 6.2 Color-managed, gamma-correct resize **[SPIKE → the core requirement]**
 Order is load-bearing (see §7.2):
-- **ICC transform Adobe RGB → sRGB *first*, at 16-bit**, via lcms/libvips `icc_transform`.
+- **ICC transform Adobe RGB → sRGB *first*, at 16-bit**, via lcms `icc_transform`
+  (**ImageMagick Q16-HDRI is the v1 engine — ADR-0001**; libvips is ΔE-equivalent, cross-validated).
   Intent is **pinned to relative colorimetric** — with matrix profiles like Adobe RGB and sRGB,
   lcms executes "perceptual" as relative anyway and black-point compensation is a no-op
   (identical black points), so intent is *not* the open question; **gamut policy is** (§7.4).
@@ -98,7 +99,7 @@ Order is load-bearing (see §7.2):
   decoded file every build.
   - Reality: **prebuilt `sharp` is 8-bit AVIF only** — `.avif({bitdepth:10})` errors on the stock
     binary ([#4031](https://github.com/lovell/sharp/issues/4031)). Two paths:
-    - **(A) two-tool** *(favored):* libvips resize → **16-bit sRGB PNG** intermediate (avifenc does
+    - **(A) two-tool** *(favored — v1, ADR-0001/0002):* **ImageMagick Q16-HDRI** (or libvips) resize → **16-bit sRGB PNG** intermediate (avifenc does
       not read TIFF) → **`avifenc --depth 10 --yuv 444 --cicp 1/13/6 --range full`** (libavif
       reference encoder). Inspectable seam; reference-grade encoder.
     - **(B) single-tool:** custom libvips built with 10-bit aom/libheif, `sharp.avif({bitdepth:10})`
@@ -196,7 +197,7 @@ demonstrate the wrong-order result side-by-side so the failure is visible, not t
   **8-bit, 4:2:0** — it cannot meet the bar set for AVIF and exists only as a floor for
   non-AVIF browsers. Error-diffusion dither at the 16→8-bit step is evaluated in the spike
   to suppress shadow banding; kept or dropped by ADR based on Mike's ramps.
-- Encoder path: **(A) two-tool** (libvips/sharp → 16-bit PNG seam → `avifenc`, the libavif
+- Encoder path: **(A) two-tool** (ImageMagick Q16-HDRI v1 — or libvips/sharp → 16-bit PNG seam → `avifenc`, the libavif
   reference encoder) vs **(B) custom-libvips single-tool**. A is favored: an auditable
   seam plus the reference encoder, no custom CI toolchain build. **[NEEDS MIKE / decision]**
 
@@ -236,7 +237,8 @@ Two instruments, because they prove different things:
   his calibrated display. CI proves nothing regressed; Mike's eyes prove the baseline was
   right. This closes the §6.5 posture: the display is a stage too, and it gets verified.
 
-Runs in GitHub Actions; bun + TypeScript + libvips/sharp + libavif; ΔE2000 computed in
+Runs via a local gate (ADR-0003, not GitHub Actions); bun + TypeScript + **ImageMagick Q16-HDRI**
+(v1; libvips cross-validated) + libavif; ΔE2000 computed in
 TypeScript (no ImageMagick `compare` — it cannot compute CIEDE2000). Variants cached in an
 R2 output bucket, content-hash keyed, so cold builds don't re-pull or re-encode the world.
 No Terraform (per RA §14.3).

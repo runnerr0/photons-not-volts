@@ -26,7 +26,9 @@ test patterns. If a change can't demonstrate it doesn't drift the curves, it doe
 - `docs/USAGE-MIKE.md` — the hand-off one-pager (ships with the Docker package): run it, the open
   questions, where to give feedback.
 - `CONTRIBUTING.md` — feedback channels + the PR workflow for taking changes.
-- `docs/adr/` — decision records (to be added as `[SPIKE]` items get proven and locked).
+- `docs/adr/` — decision records (see `docs/adr/README.md`). ADR-0001 records the engine
+  choice (ImageMagick v1, cross-validated ΔE-equivalent to libvips); more added as `[SPIKE]`
+  items lock.
 
 ## The gate / cost posture
 Build-time only. The correctness gate runs **locally** — a `bun test` invariant suite enforced by a
