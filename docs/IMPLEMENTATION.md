@@ -192,6 +192,13 @@ avifenc --depth 10 --yuv 444 --cicp 1/13/6 --range full \
 - Why this matters: masters are 100–200 MB 16-bit TIFFs. R2 egress is $0, but GH Actions
   minutes are the real meter (PRD §8's free-tier NFR) — cold-rebuilding the catalog every
   push is how a "free" pipeline stops being free.
+- **Public exposure is the consumer's job, not pnv's.** pnv writes *keys* to the variants
+  bucket; it does not decide how that bucket is served to browsers. The RA site owns that:
+  the variants bucket is fronted by a **Cloudflare custom domain** (subdomain of
+  `radiantatmospheres.com`), not `r2.dev` (dev-only, rate-limited) and not a Worker proxy —
+  see **RA `docs/adr/0005`**. Consequence for §6: the manifest's **variant URLs are absolute
+  URLs under that custom domain**, so the base is a build input supplied by the consumer, not
+  hard-coded here. The masters bucket stays private and is never web-exposed.
 
 ## 8. CI correctness gate
 
