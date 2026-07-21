@@ -193,12 +193,13 @@ avifenc --depth 10 --yuv 444 --cicp 1/13/6 --range full \
   minutes are the real meter (PRD §8's free-tier NFR) — cold-rebuilding the catalog every
   push is how a "free" pipeline stops being free.
 - **Public exposure is the consumer's job, not pnv's.** pnv writes *keys* to the variants
-  bucket; it does not decide how that bucket is served to browsers. The RA site owns that:
-  the variants bucket is fronted by a **Cloudflare custom domain** (subdomain of
-  `radiantatmospheres.com`), not `r2.dev` (dev-only, rate-limited) and not a Worker proxy —
-  see **RA `docs/adr/0005`**. Consequence for §6: the manifest's **variant URLs are absolute
-  URLs under that custom domain**, so the base is a build input supplied by the consumer, not
-  hard-coded here. The masters bucket stays private and is never web-exposed.
+  bucket; it does not decide how that bucket is served to browsers. The RA site owns that. RA's
+  DNS stays with its ISP (not on Cloudflare), so an R2 custom domain is not available — instead
+  the RA site serves variants through a **Cloudflare Pages Function bound to the variants
+  bucket**, under its own site domain (e.g. `/img/<sha256>/<width>.<ext>`); access is an R2
+  binding, not public R2. See **RA `docs/adr/0005`**. Consequence for §6: the manifest's
+  **variant URLs are paths under the consumer's site domain** (base supplied by the consumer's
+  build config), not hard-coded here. The masters bucket stays private and is never web-exposed.
 
 ## 8. CI correctness gate
 
