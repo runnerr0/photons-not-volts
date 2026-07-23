@@ -13,6 +13,35 @@ run against defensive test patterns.
 **Shared subsystem.** Serves radiantatmospheres.com (curated public site) now, and the RA
 archive back-catalog later. Extracted from the RA PRD §13 so both products point at one home.
 
+## How it works
+
+One master in, a color-correct AVIF ladder out. The order is the whole point: color-manage and
+resize in **linear light**, sharpen *after* the resize in perceptual space, and prove every run
+against test patterns.
+
+```mermaid
+flowchart TD
+    M["16-bit Adobe RGB master<br/>TIFF / PNG · never JPEG"]
+    M --> C["<b>1 · COLOR</b><br/>Adobe RGB → sRGB · ICC · 16-bit"]
+    C --> L["<b>2 · LINEARIZE</b><br/>sRGB → linear-light float (scRGB)"]
+    L --> R["<b>3 · RESIZE</b><br/>Lanczos · in linear light<br/><i>the gamma-bug fix — photons, not volts</i>"]
+    R --> S["<b>4 · SHARPEN</b><br/>unsharp mask · after resize · luminance-only (L*)"]
+    S --> SM["<b>5 · SEAM</b><br/>16-bit sRGB PNG · inspectable · exactly what the encoder reads"]
+    SM --> E["<b>6 · ENCODE</b><br/>10-bit AVIF · 4:4:4 · full-range · CICP 1/13/6"]
+    SM -.-> G["ΔE2000 gate + proof sheet<br/>checked every run vs test patterns"]
+
+    classDef stage fill:#eef6ff,stroke:#3b82f6,color:#0b2540;
+    classDef hot fill:#fff4e6,stroke:#f59e0b,stroke-width:2px,color:#7c2d12;
+    classDef gate fill:#f6eefe,stroke:#a855f7,color:#3b0764;
+    class M,C,L,S,SM,E stage;
+    class R hot;
+    class G gate;
+```
+
+Stages `[1]`–`[6]` map to PRD §7 and IMPLEMENTATION §3–§5. Resizing in linear light (stage 3) is
+the thesis; sharpening is a separate post-resize stage (§4, luminance-only) whose default is a
+[decision for Mike](https://github.com/runnerr0/photons-not-volts/issues/10).
+
 ## Quickstart
 
 ```bash
