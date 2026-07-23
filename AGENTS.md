@@ -36,3 +36,13 @@ pre-push git hook (`.githooks/pre-push`), reproducible via the Docker image. No 
 recurring meters (per PRD §8; GitHub Actions minutes were the one meter, now removed). Masters stay
 with Mike — the pipeline is the export tool he runs; for CI-style runs, masters pull from private R2
 (zero egress). No Terraform (per RA §14.3).
+
+## Releases (don't strand people)
+Release notes render at `…/releases/tag/…`, where GitHub does **not** rebase relative links the way
+it does in README rendering. A relative `../blob/main/docs/FILE.md` collapses to the broken
+`/blob/blob/…` path and 404s. So:
+- **Absolute URLs only** in release bodies — `https://github.com/runnerr0/photons-not-volts/blob/main/…`,
+  never `../blob/main/…` or `./…`.
+- **Verify before publishing:** every link returns 200; the published asset `docker load`s to the exact
+  tag the notes tell users to run (`photons-export:<arch>`); and the documented run command produces
+  `out/proof/index.html` from a clean download (not just a locally-built image).
