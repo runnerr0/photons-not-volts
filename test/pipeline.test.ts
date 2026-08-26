@@ -114,3 +114,29 @@ test.if(!!ADOBE_RGB_ICC && !!srgbIccPath())("ICC: tagged Adobe RGB master transf
   // transform path fired → no "assumed sRGB" / "no dest" fallback note
   expect(note).toBe("");
 });
+
+// Orientation is a tag, not pixels, on every phone and camera original. Before the
+// fix, correctResize dropped it and a portrait master shipped sideways at the wrong
+// aspect — and identify() reported the pre-rotation axis, so the ladder truncated wrong.
+test("orientation: a rotation-tagged master is uprighted, not shipped sideways", () => {
+  const master = join(dir, "rot.tif");
+  // orientation 6 (RightTop): stored 600x400, displays as 400x600.
+  Bun.spawnSync(["magick", "-size", "600x400", "gradient:#101010-#e0e0e0",
+    "-orient", "RightTop", "-depth", "16", master]);
+
+  const info = identify(master);
+  expect(info.width).toBe(400);
+  expect(info.height).toBe(600);
+
+  const correct = join(dir, "rot-correct.png");
+  correctResize(master, info, 200, correct);
+  const naive = join(dir, "rot-naive.png");
+  naiveResize(master, 200, naive);
+
+  const dims = (f: string) =>
+    new TextDecoder()
+      .decode(Bun.spawnSync(["magick", f, "-format", "%w %h", "info:"], { stdout: "pipe" }).stdout)
+      .trim();
+  expect(dims(correct)).toBe("200 300");
+  expect(dims(naive)).toBe("200 300"); // A/B differs by gamma handling alone, not geometry
+});
