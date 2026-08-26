@@ -57,8 +57,9 @@ Default-deny needs a checkable signal. It is:
   missing or unknown: fail that image — never guess a source space.** (Default-deny applies
   to color, too.)
 - No alpha (masters are flattened); refuse if present.
-- Apply EXIF orientation normalization (`vips autorot` semantics) before anything else —
-  masters *should* be pre-normalized, but the pipeline must not depend on it.
+- Apply EXIF orientation normalization (`magick -auto-orient`) before anything else — Mike's
+  masters *should* be pre-normalized, but crew submissions are not, and the pipeline must not
+  depend on it. Implemented in `identify()`, `correctResize()`, and `naiveResize()`.
 
 ## 3. Color path — op by op
 

@@ -44,11 +44,15 @@ export function srgbIccPath(): string | null {
 }
 
 export function identify(input: string): MasterInfo {
+  // -auto-orient first, so w/h are the DISPLAY dimensions. Phone and camera
+  // originals record rotation as a tag rather than rotating pixels; without this
+  // a portrait master reports landscape and the ladder truncates on the wrong axis.
   const r = shOrThrow("magick", [
-    "identify",
+    input + "[0]",
+    "-auto-orient",
     "-format",
     "%w %h|%[profile:icc]",
-    input + "[0]",
+    "info:",
   ]);
   const [dims, icc = ""] = r.stdout.trim().split("|");
   const [w, h] = dims.trim().split(/\s+/).map(Number);
@@ -72,7 +76,8 @@ export function correctResize(
   opts: { sharpen?: boolean } = {},
 ): { note: string } {
   ensureParent(seamOut);
-  const args = [input];
+  // [0] ORIENT — EXIF/TIFF orientation normalized before anything else (IMPLEMENTATION §2.3).
+  const args = [input, "-auto-orient"];
   let note = "";
 
   // [1] COLOR — ICC transform to sRGB first, at full precision.
@@ -106,7 +111,8 @@ export function correctResize(
 export function naiveResize(input: string, width: number, out: string): void {
   ensureParent(out);
   // No -colorspace RGB: IM averages gamma-encoded values → midtones/shadows sink.
-  shOrThrow("magick", [input, "-filter", "Lanczos", "-resize", `${width}x`, out]);
+  // -auto-orient here too: the A/B must differ by gamma handling alone, not geometry.
+  shOrThrow("magick", [input, "-auto-orient", "-filter", "Lanczos", "-resize", `${width}x`, out]);
 }
 
 /** Mean gray level (0..255) of an image — used by the ΔE gate on flat swatches. */
